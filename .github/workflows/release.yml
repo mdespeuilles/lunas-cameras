@@ -1,0 +1,51 @@
+name: Build & Release
+
+# Build le frontend et publie une release quand un tag vX.Y.Z est poussé.
+# HACS installe le contenu du repo tel quel : les bundles JS doivent donc
+# être présents et à jour dans custom_components/lunas_cameras/frontend/.
+# Ce workflow les régénère et vérifie qu'ils sont commités.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install frontend deps
+        working-directory: frontend-src
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: frontend-src
+        run: npm run typecheck
+
+      - name: Build bundles
+        working-directory: frontend-src
+        run: npm run build
+
+      - name: Vérifier que les bundles commités sont à jour
+        run: |
+          if ! git diff --quiet custom_components/lunas_cameras/frontend/; then
+            echo "::error::Les bundles JS ne sont pas à jour. Lance 'npm run build' et commit le résultat."
+            git diff --stat custom_components/lunas_cameras/frontend/
+            exit 1
+          fi
+          echo "Bundles à jour."
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true

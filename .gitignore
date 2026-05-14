@@ -1,0 +1,15 @@
+# Dépendances frontend
+frontend-src/node_modules/
+
+# Le dossier dist/ de Vite n'est pas utilisé (build direct vers
+# custom_components/.../frontend/) mais on l'ignore par sécurité
+frontend-src/dist/
+
+# Les bundles compilés SONT versionnés (custom_components/.../frontend/*.js)
+# car HACS installe le contenu du repo tel quel, sans étape de build.
+# -> ne PAS les ignorer.
+
+# Divers
+.DS_Store
+*.log
+.vite/

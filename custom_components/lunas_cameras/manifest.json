@@ -1,0 +1,13 @@
+{
+  "domain": "lunas_cameras",
+  "name": "Lunas Cameras",
+  "version": "0.1.0",
+  "documentation": "https://github.com/USERNAME/lunas-cameras",
+  "issue_tracker": "https://github.com/USERNAME/lunas-cameras/issues",
+  "dependencies": ["frontend", "http"],
+  "codeowners": ["@USERNAME"],
+  "requirements": [],
+  "iot_class": "local_polling",
+  "config_flow": false,
+  "integration_type": "service"
+}

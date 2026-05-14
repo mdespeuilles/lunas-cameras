@@ -1,0 +1,25 @@
+{
+  "name": "lunas-cameras-frontend",
+  "version": "0.1.0",
+  "description": "Frontend (carte Lovelace + panel) de l'integration Lunas Cameras",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:card": "TARGET=card vite build",
+    "build:panel": "TARGET=panel vite build",
+    "build": "npm run build:card && npm run build:panel",
+    "dev:card": "TARGET=card vite build --watch",
+    "dev:panel": "TARGET=panel vite build --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.2.1",
+    "hls.js": "^1.5.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "custom-card-helpers": "^1.9.0",
+    "home-assistant-js-websocket": "^9.4.0"
+  }
+}
