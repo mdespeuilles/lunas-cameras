@@ -58,20 +58,20 @@ export class SmoothCameraCard extends LitElement {
   }
 
   /**
-   * Largeur/hauteur souhaitées dans les dashboards en mode "sections".
-   * Sans ça, HA donne à la carte la largeur minimale.
-   * La grille "sections" fait 12 colonnes : on demande la pleine largeur.
+   * Largeur souhaitée dans les dashboards en mode "sections".
    *
-   * Important : tous les champs doivent être des NOMBRES. Mettre une
-   * chaîne (ex. rows: "auto") invalide l'objet entier et HA l'ignore.
-   * On omet `rows` volontairement -> la hauteur s'adapte au contenu.
+   * `columns: "full"` force la pleine largeur de la section, quelle que
+   * soit sa configuration. C'est la valeur spéciale documentée par HA
+   * pour ça (un simple `12` n'est qu'un défaut, pas une contrainte).
+   * `min_columns` autorise l'utilisateur à rétrécir la carte via
+   * l'éditeur s'il le souhaite (ex. la mettre à mi-largeur).
+   * On omet `rows` -> la hauteur s'adapte au contenu.
    */
   getGridOptions(): {
-    columns: number;
+    columns: number | string;
     min_columns: number;
-    max_columns: number;
   } {
-    return { columns: 12, min_columns: 6, max_columns: 12 };
+    return { columns: "full", min_columns: 6 };
   }
 
   // ─── interactions ────────────────────────────────────────────────────────
