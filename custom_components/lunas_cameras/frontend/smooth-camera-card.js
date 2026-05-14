@@ -45,7 +45,7 @@ const ut = (i) => new at(typeof i == "string" ? i : i + "", void 0, q), D = (i, 
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: $t, defineProperty: _t, getOwnPropertyDescriptor: gt, getOwnPropertyNames: mt, getOwnPropertySymbols: vt, getPrototypeOf: yt } = Object, L = globalThis, X = L.trustedTypes, bt = X ? X.emptyScript : "", At = L.reactiveElementPolyfillSupport, P = (i, t) => i, j = { toAttribute(i, t) {
+const { is: _t, defineProperty: $t, getOwnPropertyDescriptor: gt, getOwnPropertyNames: mt, getOwnPropertySymbols: vt, getPrototypeOf: yt } = Object, L = globalThis, X = L.trustedTypes, bt = X ? X.emptyScript : "", At = L.reactiveElementPolyfillSupport, P = (i, t) => i, j = { toAttribute(i, t) {
   switch (t) {
     case Boolean:
       i = i ? bt : null;
@@ -73,7 +73,7 @@ const { is: $t, defineProperty: _t, getOwnPropertyDescriptor: gt, getOwnProperty
       }
   }
   return e;
-} }, W = (i, t) => !$t(i, t), Y = { attribute: !0, type: String, converter: j, reflect: !1, useDefault: !1, hasChanged: W };
+} }, W = (i, t) => !_t(i, t), Y = { attribute: !0, type: String, converter: j, reflect: !1, useDefault: !1, hasChanged: W };
 Symbol.metadata ??= Symbol("metadata"), L.litPropertyMetadata ??= /* @__PURE__ */ new WeakMap();
 let A = class extends HTMLElement {
   static addInitializer(t) {
@@ -85,7 +85,7 @@ let A = class extends HTMLElement {
   static createProperty(t, e = Y) {
     if (e.state && (e.attribute = !1), this._$Ei(), this.prototype.hasOwnProperty(t) && ((e = Object.create(e)).wrapped = !0), this.elementProperties.set(t, e), !e.noAccessor) {
       const s = Symbol(), r = this.getPropertyDescriptor(t, s, e);
-      r !== void 0 && _t(this.prototype, t, r);
+      r !== void 0 && $t(this.prototype, t, r);
     }
   }
   static getPropertyDescriptor(t, e, s) {
@@ -276,8 +276,8 @@ const Et = (i, t) => {
     const a = i[l];
     let d, p, c = -1, f = 0;
     for (; f < a.length && (o.lastIndex = f, p = o.exec(a), p !== null); ) f = o.lastIndex, o === C ? p[1] === "!--" ? o = st : p[1] !== void 0 ? o = it : p[2] !== void 0 ? (ht.test(p[2]) && (r = RegExp("</" + p[2], "g")), o = m) : p[3] !== void 0 && (o = m) : o === m ? p[0] === ">" ? (o = r ?? C, c = -1) : p[1] === void 0 ? c = -2 : (c = o.lastIndex - p[2].length, d = p[1], o = p[3] === void 0 ? m : p[3] === '"' ? nt : rt) : o === nt || o === rt ? o = m : o === st || o === it ? o = C : (o = m, r = void 0);
-    const _ = o === m && i[l + 1].startsWith("/>") ? " " : "";
-    n += o === C ? a + xt : c >= 0 ? (s.push(d), a.slice(0, c) + lt + a.slice(c) + g + _) : a + g + (c === -2 ? l : _);
+    const $ = o === m && i[l + 1].startsWith("/>") ? " " : "";
+    n += o === C ? a + xt : c >= 0 ? (s.push(d), a.slice(0, c) + lt + a.slice(c) + g + $) : a + g + (c === -2 ? l : $);
   }
   return [dt(i, n + (i[e] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
@@ -294,14 +294,14 @@ class U {
     for (; (r = v.nextNode()) !== null && a.length < l; ) {
       if (r.nodeType === 1) {
         if (r.hasAttributes()) for (const c of r.getAttributeNames()) if (c.endsWith(lt)) {
-          const f = p[o++], _ = r.getAttribute(c).split(g), N = /([.?@])?(.*)/.exec(f);
-          a.push({ type: 1, index: n, name: N[2], strings: _, ctor: N[1] === "." ? Pt : N[1] === "?" ? Ot : N[1] === "@" ? Mt : I }), r.removeAttribute(c);
+          const f = p[o++], $ = r.getAttribute(c).split(g), N = /([.?@])?(.*)/.exec(f);
+          a.push({ type: 1, index: n, name: N[2], strings: $, ctor: N[1] === "." ? Pt : N[1] === "?" ? Ot : N[1] === "@" ? Mt : I }), r.removeAttribute(c);
         } else c.startsWith(g) && (a.push({ type: 6, index: n }), r.removeAttribute(c));
         if (ht.test(r.tagName)) {
           const c = r.textContent.split(g), f = c.length - 1;
           if (f > 0) {
             r.textContent = z ? z.emptyScript : "";
-            for (let _ = 0; _ < f; _++) r.append(c[_], O()), v.nextNode(), a.push({ type: 2, index: ++n });
+            for (let $ = 0; $ < f; $++) r.append(c[$], O()), v.nextNode(), a.push({ type: 2, index: ++n });
             r.append(c[f], O());
           }
         }
@@ -615,7 +615,7 @@ var It = Object.defineProperty, Bt = Object.getOwnPropertyDescriptor, b = (i, t,
     (o = i[n]) && (r = (s ? o(t, e, r) : o(r)) || r);
   return s && r && It(t, e, r), r;
 };
-let $ = class extends x {
+let _ = class extends x {
   constructor() {
     super(...arguments), this.entity = "", this.showStats = !1, this._visible = !1, this._status = "idle", this._latencyMs = null, this._startMs = 0, this._onVideoPlaying = () => {
       this._status !== "playing" && (this._latencyMs = Math.round(performance.now() - this._startMs), this._status = "playing");
@@ -665,7 +665,7 @@ let $ = class extends x {
     return u`<div class="stats ${this._status}">${i}</div>`;
   }
 };
-$.styles = D`
+_.styles = D`
     :host {
       display: block;
       position: relative;
@@ -716,25 +716,25 @@ $.styles = D`
   `;
 b([
   T({ attribute: !1 })
-], $.prototype, "hass", 2);
+], _.prototype, "hass", 2);
 b([
   T()
-], $.prototype, "entity", 2);
+], _.prototype, "entity", 2);
 b([
   T({ type: Boolean, attribute: "show-stats" })
-], $.prototype, "showStats", 2);
+], _.prototype, "showStats", 2);
 b([
   k()
-], $.prototype, "_visible", 2);
+], _.prototype, "_visible", 2);
 b([
   k()
-], $.prototype, "_status", 2);
+], _.prototype, "_status", 2);
 b([
   k()
-], $.prototype, "_latencyMs", 2);
-$ = b([
+], _.prototype, "_latencyMs", 2);
+_ = b([
   pt("live-stream")
-], $);
+], _);
 var Ft = Object.defineProperty, Vt = Object.getOwnPropertyDescriptor, B = (i, t, e, s) => {
   for (var r = s > 1 ? void 0 : s ? Vt(t, e) : t, n = i.length - 1, o; n >= 0; n--)
     (o = i[n]) && (r = (s ? o(t, e, r) : o(r)) || r);
@@ -755,12 +755,15 @@ let E = class extends x {
   }
   /**
    * Largeur/hauteur souhaitées dans les dashboards en mode "sections".
-   * Sans ça, HA donne à la carte la largeur minimale (1 colonne).
+   * Sans ça, HA donne à la carte la largeur minimale.
    * La grille "sections" fait 12 colonnes : on demande la pleine largeur.
-   * `rows: auto` laisse la hauteur s'adapter au contenu (les vignettes).
+   *
+   * Important : tous les champs doivent être des NOMBRES. Mettre une
+   * chaîne (ex. rows: "auto") invalide l'objet entier et HA l'ignore.
+   * On omet `rows` volontairement -> la hauteur s'adapte au contenu.
    */
   getGridOptions() {
-    return { columns: 12, rows: "auto", min_columns: 6 };
+    return { columns: 12, min_columns: 6, max_columns: 12 };
   }
   // ─── interactions ────────────────────────────────────────────────────────
   _openPanel() {
